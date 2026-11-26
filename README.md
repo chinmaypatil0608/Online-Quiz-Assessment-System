@@ -33,13 +33,3 @@ The program uses the email as the student's unique identifier. Re-entering an ex
 ## Quiz behavior
 The application asks MySQL for five random questions from the selected subject on every attempt (`ORDER BY RAND() LIMIT 5`). The five rows in one attempt are distinct. A later attempt runs a new random selection, so questions may repeat across attempts. The score is shown out of five; wrong and skipped answers are shown with their correct option and answer text. Each attempt is saved in the `attempts` table.
 
-## If you previously ran the older sample files
-If you previously loaded an older question bank and want exactly these 50 Java and 50 DBMS rows, clear the question table before running the current `add_sample_questions.sql`. This deletes all existing questions, including any custom questions you added:
-
-```sql
-USE online_quiz;
-DELETE FROM questions;
-ALTER TABLE questions AUTO_INCREMENT = 1;
-```
-
-This clears only the question bank; it does not delete students or quiz attempts. Then run `database/add_sample_questions.sql`.
